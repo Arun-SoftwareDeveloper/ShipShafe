@@ -1,0 +1,23 @@
+{
+  "name": "shipshape-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ShipShape — AI Software Quality, QA Automation, DevOps & System Design Intelligence Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build --workspace=packages/shared-types && npm run build --workspace=packages/config && npm run build --workspace=packages/validation && npm run build --workspace=packages/ai-engine && npm run build --workspace=packages/email-engine && npm run build --workspace=packages/repo-analyzer && npm run build --workspace=packages/test-engine",
+    "build": "npm run build:packages && npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "dev:worker": "npm run dev --workspace=apps/worker",
+    "dev:web": "npm run dev --workspace=apps/web"
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=10.0.0"
+  }
+}
