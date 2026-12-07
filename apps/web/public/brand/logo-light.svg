@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
+  <rect x="4" y="4" width="40" height="40" rx="10" fill="#ECFDF5" stroke="#059669" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M24 11L35 16V24C35 30.8 30.3 36.8 24 39C17.7 36.8 13 30.8 13 24V16L24 11Z" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="2"/>
+  <path d="M19.5 24.5L22.8 27.8L29.5 20.5" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="28" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.4">ShipShape</text>
+  <text x="54" y="40" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500">QUALITY CONTROL OS</text>
+</svg>
