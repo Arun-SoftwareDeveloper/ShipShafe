@@ -6,6 +6,12 @@
   </p>
 
   <p>
+    <a href="https://github.com/Arun-SoftwareDeveloper/ShipShafe/actions/workflows/ci.yml">
+      <img src="https://github.com/Arun-SoftwareDeveloper/ShipShafe/actions/workflows/ci.yml/badge.svg" alt="ShipShape CI" />
+    </a>
+    <a href="https://github.com/Arun-SoftwareDeveloper/ShipShafe/actions/workflows/deploy.yml">
+      <img src="https://github.com/Arun-SoftwareDeveloper/ShipShafe/actions/workflows/deploy.yml/badge.svg" alt="ShipShape CI/CD & Docker" />
+    </a>
     <img src="https://img.shields.io/badge/Node.js-20.19.0-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 20.19.0" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.7" />
     <img src="https://img.shields.io/badge/Next.js-15.5-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js 15" />
@@ -80,6 +86,16 @@ AI coding assistants have accelerated code generation, but downstream verificati
   <img src="./apps/web/public/diagrams/source-to-gate.svg" alt="Source Code to Release Quality Gate Pipeline" width="100%" />
 </p>
 
+```mermaid
+flowchart LR
+  Web["Next.js 15 Web UI (:3000)"] -->|REST + JWT + X-Request-Id| API["Express 5 Control Plane (:4000)"]
+  API --> Mongo["MongoDB 7 (27 Collections)"]
+  API --> Redis["Redis 7 + BullMQ Queues"]
+  Redis --> Worker["Isolated BullMQ Workers (Repo / QA / Email)"]
+  API --> AI["@shipshape/ai-engine (Provider-Independent)"]
+  Worker --> SMTP["@shipshape/email-engine (Nodemailer SMTP)"]
+```
+
 ```text
 shipshape/
   apps/
@@ -132,4 +148,18 @@ npm run dev:web
 
 - **Web UI:** `http://localhost:3000`
 - **API Health:** `http://localhost:4000/health`
-- **Documentation & PDFs:** See [docs/pdfs/](./docs/pdfs/) and [docs/guides/QUICK_START.md](./docs/guides/QUICK_START.md).
+
+---
+
+## Recruiter-Ready PDF Guides & Audit Reports
+
+| Guide | Link |
+| :--- | :--- |
+| **01 — Product Overview** | [01-Product-Overview.pdf](./docs/pdfs/01-Product-Overview.pdf) |
+| **02 — First-Time User Guide** | [02-First-Time-User-Guide.pdf](./docs/pdfs/02-First-Time-User-Guide.pdf) |
+| **03 — Complete Feature Guide** | [03-Complete-Feature-Guide.pdf](./docs/pdfs/03-Complete-Feature-Guide.pdf) |
+| **04 — QA & Testing Workflow Guide** | [04-QA-and-Testing-Workflow-Guide.pdf](./docs/pdfs/04-QA-and-Testing-Workflow-Guide.pdf) |
+| **05 — Accessibility & Performance Guide** | [05-Accessibility-and-Performance-Guide.pdf](./docs/pdfs/05-Accessibility-and-Performance-Guide.pdf) |
+| **06 — System Architecture Guide** | [06-System-Architecture-Guide.pdf](./docs/pdfs/06-System-Architecture-Guide.pdf) |
+| **07 — Recruiter Demo Guide** | [07-Recruiter-Demo-Guide.pdf](./docs/pdfs/07-Recruiter-Demo-Guide.pdf) |
+| **Audit & Release Readiness** | [FINAL_RELEASE_READINESS.md](./docs/audit/FINAL_RELEASE_READINESS.md) |
