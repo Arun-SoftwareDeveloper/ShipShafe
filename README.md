@@ -47,9 +47,10 @@ AI coding assistants have accelerated code generation, but downstream verificati
 | **3. Guided Recruiter Demo** | `/demo` & `/highlights` | Structured 8-step evaluation tour and full-stack architectural highlights. |
 | **4. Repository Intelligence** | `/repositories` | Read-only static analyzer (`@shipshape/repo-analyzer`) detecting frameworks, Express routes, Mongoose models, and tech debt. |
 | **5. QA & Accessibility Labs** | `/qa` & `/accessibility` | Test strategy generator (`@shipshape/test-engine`), SSRF-safe API probing, and WCAG 2.2 AA findings. |
-| **6. Performance & System Design** | `/performance` & `/system-design` | Authorization-gated `k6` scenarios and interactive RPS / Redis cache-offload capacity modeling. |
-| **7. DevOps, Security & Gate** | `/devops`, `/security`, `/releases` | Docker Compose healthchecks, secret-redacted findings, and consolidated `Pass` / `Blocked` release gate. |
-| **8. Real App Showcase** | `/showcase` | Real Playwright-captured screenshots of the running application. |
+| **6. Performance & System Design** | `/performance` & `/system-design` | Authorization-gated `k6` scenarios and 4-layer capacity, latency, architecture comparison & USD/INR estimator. |
+| **7. DevOps, Security & Gate** | `/devops`, `/security`, `/releases` | Docker/K8s/CI validation, secret-redacted findings, and consolidated `Pass` / `Blocked` release gate. |
+| **8. Notifications & Email Engine** | `/notifications` & `/admin/email` | Event-driven in-app alerts + Nodemailer SMTP delivery monitoring (`@shipshape/email-engine`). |
+| **9. Real App Showcase** | `/showcase` | Real Playwright-captured screenshots of the running application. |
 
 ---
 
@@ -112,7 +113,9 @@ shipshape/
     repo-analyzer/# Read-only static AST/route/model/tech-debt repository inspector
     test-engine/  # Automated test strategy generator & SSRF-safe HTTP/header probe
   infrastructure/
-    compose/      # MongoDB 7 + Redis 7 Docker Compose with healthchecks
+    docker/       # Multi-stage Alpine Dockerfiles (api, worker, web)
+    compose/      # Free local MongoDB 7 + Redis 7 + full-stack Compose files
+    kubernetes/   # Local/EKS-ready Namespace, ConfigMap, Deployments, Services & HPA
   docs/           # PRD, Architecture, Threat Model, Design System, Audit Reports & 7 PDFs
 ```
 
