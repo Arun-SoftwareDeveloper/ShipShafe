@@ -1,0 +1,123 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipshape-api
+  namespace: shipshape
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: shipshape-api }
+  template:
+    metadata:
+      labels: { app: shipshape-api }
+    spec:
+      containers:
+        - name: api
+          image: shipshape/api:local
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 4000 }]
+          envFrom:
+            - configMapRef: { name: shipshape-config }
+            - secretRef: { name: shipshape-secrets }
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits: { cpu: "500m", memory: "512Mi" }
+          readinessProbe:
+            httpGet: { path: /ready, port: 4000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 4000 }
+            initialDelaySeconds: 15
+            periodSeconds: 15
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shipshape-api
+  namespace: shipshape
+spec:
+  selector: { app: shipshape-api }
+  ports: [{ port: 4000, targetPort: 4000 }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: shipshape-api-hpa
+  namespace: shipshape
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: shipshape-api
+  minReplicas: 1
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 75
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipshape-worker
+  namespace: shipshape
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: shipshape-worker }
+  template:
+    metadata:
+      labels: { app: shipshape-worker }
+    spec:
+      containers:
+        - name: worker
+          image: shipshape/worker:local
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: { name: shipshape-config }
+            - secretRef: { name: shipshape-secrets }
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits: { cpu: "500m", memory: "512Mi" }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipshape-web
+  namespace: shipshape
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: shipshape-web }
+  template:
+    metadata:
+      labels: { app: shipshape-web }
+    spec:
+      containers:
+        - name: web
+          image: shipshape/web:local
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 3000 }]
+          envFrom:
+            - configMapRef: { name: shipshape-config }
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits: { cpu: "500m", memory: "512Mi" }
+          readinessProbe:
+            httpGet: { path: /, port: 3000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shipshape-web
+  namespace: shipshape
+spec:
+  type: LoadBalancer
+  selector: { app: shipshape-web }
+  ports: [{ port: 3000, targetPort: 3000 }]

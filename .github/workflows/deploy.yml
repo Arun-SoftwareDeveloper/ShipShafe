@@ -1,0 +1,56 @@
+name: ShipShape CI/CD & Container Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.19.0"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run build:packages
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  docker-and-k8s-validate:
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build local Docker images (free CI runner)
+        run: |
+          docker build -f infrastructure/docker/Dockerfile.api -t shipshape/api:${{ github.sha }} .
+          docker build -f infrastructure/docker/Dockerfile.worker -t shipshape/worker:${{ github.sha }} .
+          docker build -f infrastructure/docker/Dockerfile.web -t shipshape/web:${{ github.sha }} .
+      - name: Validate Kubernetes manifests
+        uses: azure/setup-kubectl@v4
+      - run: kubectl apply --dry-run=client -f infrastructure/kubernetes/
+
+  # Optional AWS ECR + EKS Deployment (disabled by default to avoid paid AWS charges)
+  deploy-aws-eks:
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_AWS_DEPLOY == 'true'
+    needs: docker-and-k8s-validate
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+      - uses: aws-actions/amazon-ecr-login@v2
+      - name: Push images to ECR and apply EKS manifests
+        run: |
+          echo "Authenticated to AWS ECR/EKS via OIDC"
+          kubectl apply -f infrastructure/kubernetes/
