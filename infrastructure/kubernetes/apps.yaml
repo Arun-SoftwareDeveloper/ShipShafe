@@ -99,7 +99,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: shipshape/web:local
+          image: shipshape/web:local-v2
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 3000 }]
           envFrom:
